@@ -1,0 +1,7 @@
+{
+  "name": "Desktop",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
+  "forwardPorts": [6080],
+  "postCreateCommand": "apt update && apt install -y xfce4 xfce4-goodies tightvncserver novnc websockify",
+  "postStartCommand": "vncserver :1 -geometry 1280x800 && websockify --web=/usr/share/novnc/ 6080 localhost:5901"
+}
